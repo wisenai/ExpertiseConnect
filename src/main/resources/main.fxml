@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.expertiseconnect.app.MainController">
+
+    <top>
+        <VBox spacing="10">
+            <padding><Insets bottom="15" left="15" right="15" top="15" /></padding>
+            <Label styleClass="h1" text="Matcher" />
+
+            <HBox spacing="10">
+                <Label text="Expertise:" />
+                <ComboBox fx:id="expertiseBox" onAction="#onExpertiseChanged" prefWidth="220" />
+                <Label text="Search:" />
+                <TextField fx:id="searchField" prefWidth="360" promptText="e.g., contract, compliance, grievance" />
+                <CheckBox fx:id="remoteBox" selected="true" text="Remote only" />
+                <Button onAction="#onSearch" text="Search" />
+            </HBox>
+
+            <HBox spacing="10">
+                <Label text="Font size:" />
+                <ComboBox fx:id="fontBox" onAction="#onFontChanged" prefWidth="160" />
+                <CheckBox fx:id="contrastBox" onAction="#onToggleContrast" text="High contrast" />
+                <Button onAction="#onViewSaved" text="View Saved" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.45">
+            <VBox spacing="8">
+                <padding><Insets bottom="12" left="12" right="12" top="12" /></padding>
+                <Label styleClass="h2" text="Results (ranked)" />
+                <ListView fx:id="resultsList" onMouseClicked="#onSelectResult" VBox.vgrow="ALWAYS" />
+            </VBox>
+
+            <VBox spacing="8">
+                <padding><Insets bottom="12" left="12" right="12" top="12" /></padding>
+                <Label styleClass="h2" text="Details" />
+                <Label fx:id="titleLabel" text="Select an opportunity from the left." wrapText="true" />
+                <TextArea fx:id="detailsArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS" />
+                <TextField fx:id="notesField" promptText="Optional note (e.g., why it matches)" />
+                <HBox spacing="10">
+                    <Button onAction="#onOpenLink" text="Open Link" />
+                    <Button onAction="#onSaveJob" text="Save this opportunity" />
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <Label fx:id="statusLabel" text="Ready.">
+            <padding><Insets bottom="10" left="10" right="10" top="10" /></padding>
+        </Label>
+    </bottom>
+</BorderPane>
